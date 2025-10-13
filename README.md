@@ -14,7 +14,7 @@ It covers the core concepts, exam changes, and best practices for preparation.
 ## Contents
 
 ### 📚 Study Guides
-- **[Associate and Professional Exam Prep](Data_Engineer/Associate_and_Profesisonal_exam_prep.md)**: Detailed markdown guide covering exam topics, key differences between Associate and Professional levels, and updated content aligned with the September 2025 exam guide.
+- **[Associate and Professional Exam Prep](Data_Engineer/Associate_and_Professional_exam_prep.md)**: Detailed markdown guide covering exam topics, key differences between Associate and Professional levels, and updated content aligned with the September 2025 exam guide.
 
 ### 🎨 Summary Infographics
 - **[Data Engineer Associate & Professional](Data_Engineer/Infographic.html)**: Visual guide with charts, pillars of the Lakehouse mindset, medallion architecture, and links to official resources. Open in a web browser for the best experience.
