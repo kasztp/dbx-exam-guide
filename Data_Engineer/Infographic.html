@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Databricks Data Engineer Certification Prep Guide Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .flowchart-node {
+            border: 2px solid #0582CA;
+            background-color: #ffffff;
+            color: #006494;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            flex: 1;
+            min-width: 180px;
+        }
+        .flowchart-arrow {
+            font-size: 2.5rem;
+            color: #F9A03F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 1rem;
+        }
+        .pillar-container {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 1rem;
+            align-items: end;
+        }
+        .pillar {
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            color: #fff;
+            text-align: center;
+            box-shadow: 0 6px 12px -4px rgba(0,0,0,0.12);
+        }
+        .pillar-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+        .pillar-desc {
+            font-size: 0.875rem;
+            color: rgba(255,255,255,0.95);
+        }
+        @media (max-width: 768px) {
+            .flowchart-arrow {
+                transform: rotate(90deg);
+                margin: 1rem 0;
+            }
+            .pillar-container {
+                grid-template-columns: repeat(1, 1fr);
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <header class="text-center py-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#0582CA] mb-4">Guide to Databricks Data Engineer Certification</h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">Key knowledge for the Data Engineer Associate & Professional exams.</p>
+        </header>
+
+        <main class="space-y-16 md:space-y-24">
+
+            <section id="lakehouse">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-[#006494] mb-3">The Core Philosophy: The Lakehouse Mindset</h2>
+                </div>
+                <img src="https://www.databricks.com/sites/default/files/inline-images/blog-marketecture-1.png" alt="Data Intelligence Platform Architecture" class="max-w-3xl mx-auto mt-4">
+                <div class="text-center mb-12">
+                    <p class="max-w-3xl mx-auto text-gray-600 mt-6">Every exam question is now rooted in the <a href="https://www.databricks.com/blog/what-is-a-data-intelligence-platform" target="_blank" class="text-[#0582CA] hover:underline"><strong>Databricks Data Intelligence Platform</strong></a> philosophy. Understanding its four pillars is the first step to success. These principles work together to create a unified, reliable, and open foundation for all Data and AI workloads.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-xl p-8">
+                    <div class="pillar-container md:grid-cols-4 md:grid">
+                        <div class="pillar bg-[#0582CA]">
+                            <div class="pillar-title">Single Source of Truth</div>
+                            <p class="pillar-desc">All data, structured and unstructured, in one place.</p>
+                        </div>
+                        <div class="pillar bg-[#00A6FB]">
+                            <div class="pillar-title">Openness</div>
+                            <p class="pillar-desc">Built on open standards like Delta Lake & Apache Spark.</p>
+                        </div>
+                        <div class="pillar bg-[#006494]">
+                            <div class="pillar-title">ACID Transactions</div>
+                            <p class="pillar-desc">Reliability on the data lake with Delta Lake's features.</p>
+                        </div>
+                        <div class="pillar bg-[#0f4c5c]">
+                            <div class="pillar-title">Data & AI Governance</div>
+                            <p class="pillar-desc">Unity Catalog as the unified foundation for security, discovery, and <strong>AI</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="exams">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-[#006494] mb-3">Decoding the Exams: Associate vs. Professional</h2>
+                    <p class="max-w-3xl mx-auto text-gray-600">While the Associate exam focuses on the "how" of daily tasks, the Professional exam tests the "why" of designing production-grade solutions. The charts below visualize the different skill depths required for each certification.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-lg shadow-xl p-6">
+                        <h3 class="text-2xl font-bold text-center text-[#0582CA] mb-4">Data Engineer Associate Focus</h3>
+                        <p class="text-center text-sm mb-4 text-gray-500">Focuses on core implementation skills and foundational concepts.</p>
+                        <div class="chart-container h-80 md:h-96 max-w-lg">
+                            <canvas id="associateRadarChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-xl p-6">
+                        <h3 class="text-2xl font-bold text-center text-[#0582CA] mb-4">Data Engineer Professional Focus</h3>
+                        <p class="text-center text-sm mb-4 text-gray-500">Emphasizes advanced design, optimization, and governance.</p>
+                        <div class="chart-container h-80 md:h-96 max-w-lg">
+                            <canvas id="professionalRadarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="stack">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-[#006494] mb-3">The Modern Databricks Stack</h2>
+                    <p class="max-w-3xl mx-auto text-gray-600">Mastering the modern stack means understanding how data flows through the Medallion Architecture. This standardized approach ensures data quality and usability, moving from raw ingestion to business-ready insights.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-xl p-8">
+                     <h3 class="text-2xl font-bold text-center text-[#0582CA] mb-6">Visualizing the Medallion Architecture</h3>
+                    <div class="flex flex-col md:flex-row items-center justify-around gap-4 md:gap-0">
+                        <div class="flowchart-node bg-[#b87333] text-white border-[#b87333]">
+                            <h3 class="font-bold text-lg">Bronze Layer</h3>
+                            <p class="text-sm">Raw, unfiltered data ingested from various sources.</p>
+                        </div>
+                        <div class="flowchart-arrow text-[#0582CA]">→</div>
+                         <div class="flowchart-node bg-[#C0C0C0] text-gray-800 border-[#C0C0C0]">
+                            <h3 class="font-bold text-lg">Silver Layer</h3>
+                            <p class="text-sm">Cleaned, validated, and enriched data ready for analysis.</p>
+                        </div>
+                        <div class="flowchart-arrow text-[#0582CA]">→</div>
+                        <div class="flowchart-node bg-[#D4AF37] text-gray-900 border-[#D4AF37]">
+                            <h3 class="font-bold text-lg">Gold Layer</h3>
+                            <p class="text-sm">Aggregated data for business intelligence and reporting.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="changes">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-[#006494] mb-3">The Big Shift: Exam Updates from Sept 30, 2025</h2>
+                    <p class="max-w-3xl mx-auto text-gray-600">The Databricks certification exams have evolved. The new focus is squarely on the modern, managed ecosystem defined by <strong>Unity Catalog</strong> and <strong>LakeFlow Declarative Pipelines</strong> (formerly DLT). The chart below quantifies this shift in emphasis across key topic areas.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-xl p-6">
+                    <h3 class="text-2xl font-bold text-center text-[#0582CA] mb-4">Change in Exam Topic Emphasis</h3>
+                    <div class="chart-container h-[50vh] max-h-[500px] max-w-4xl">
+                        <canvas id="examChangesChart"></canvas>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="tips">
+                 <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-[#006494] mb-3">Your Path to Success: Final Pro-Tips</h2>
+                    <p class="max-w-3xl mx-auto text-gray-600">Beyond knowledge, a strategic approach to preparation is key. These three pillars will ensure you are ready for the challenges of the exams.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-white rounded-lg shadow-xl p-8">
+                        <div class="text-5xl mb-4">👐</div>
+                        <h3 class="text-xl font-bold text-[#0582CA] mb-2"><a href="https://www.databricks.com/learn/free-edition" target="_blank" class="hover:underline">Hands-On Practice</a></h3>
+                        <p class="text-gray-600">Theory is not enough. Practice building pipelines with <strong>LakeFlow Declarative Pipelines</strong> (DLT), orchestrating with <strong>LakeFlow Jobs</strong>, and deploying with <strong>Databricks Asset Bundles (DABs)</strong>.</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-xl p-8">
+                        <div class="text-5xl mb-4">📚</div>
+                        <h3 class="text-xl font-bold text-[#0582CA] mb-2"><a href="https://docs.databricks.com/" target="_blank" class="hover:underline">Read Official Docs</a></h3>
+                        <p class="text-gray-600">The official documentation is the source of truth for the exams. It's more current and accurate than any third-party resource.</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-xl p-8">
+                        <div class="text-5xl mb-4">⚖️</div>
+                        <h3 class="text-xl font-bold text-[#0582CA] mb-2"><a href="https://www.databricks.com/discover/pages/optimize-data-workloads-guide" target="_blank" class="hover:underline">Think in Trade-offs</a></h3>
+                        <p class="text-gray-600">Especially for the Professional exam, understand the 'why' behind technical decisions. Know the pros and cons of each approach.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <footer class="text-center mt-16 md:mt-24 py-8 border-t border-gray-200">
+            <h3 class="text-xl font-bold text-[#006494] mb-4">Official Exam Resources</h3>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-3 md:space-y-0 md:space-x-6">
+                <a href="https://www.databricks.com/learn/certification/data-engineer-associate" target="_blank" class="text-[#00A6FB] hover:underline">Associate Exam</a>
+                <a href="https://www.databricks.com/learn/certification/data-engineer-professional" target="_blank" class="text-[#00A6FB] hover:underline">Professional Exam</a>
+                <a href="https://partner-academy.databricks.com/learn" target="_blank" class="text-[#00A6FB] hover:underline">Databricks Academy</a>
+            </div>
+            <p class="text-sm text-gray-500 mt-4">Aligned with the official exam guide: <a href="https://www.databricks.com/sites/default/files/2025-09/databricks-certified-data-engineer-professional-september-2025-exam-guide.pdf" target="_blank" class="text-[#00A6FB] hover:underline">Databricks Certified Data Engineer Professional — Sept 2025 (PDF)</a></p>
+        </footer>
+
+    </div>
+
+<script>
+    const wrapLabel = (label, maxWidth) => {
+        if (typeof label !== 'string' || label.length <= maxWidth) {
+            return label;
+        }
+        const words = label.split(' ');
+        const lines = [];
+        let currentLine = '';
+        words.forEach(word => {
+            if ((currentLine + word).length > maxWidth && currentLine.length > 0) {
+                lines.push(currentLine.trim());
+                currentLine = '';
+            }
+            currentLine += word + ' ';
+        });
+        lines.push(currentLine.trim());
+        return lines;
+    };
+
+    const sharedTooltipCallback = {
+        plugins: {
+            tooltip: {
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        if (Array.isArray(label)) {
+                          return label.join(' ');
+                        } else {
+                          return label;
+                        }
+                    }
+                }
+            }
+        }
+    };
+
+    function renderRadarCharts() {
+        const radarLabels = ['Fundamentals', 'ELT / PySpark', 'Delta Lake', 'Orchestration', 'Governance', 'Optimization'];
+        
+        const associateData = {
+            labels: radarLabels,
+            datasets: [{
+                label: 'Associate Skill Depth',
+                data: [9, 8, 7, 6, 4, 3],
+                fill: true,
+                backgroundColor: 'rgba(0, 166, 251, 0.2)',
+                borderColor: 'rgb(0, 166, 251)',
+                pointBackgroundColor: 'rgb(0, 166, 251)',
+                pointBorderColor: '#fff',
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: 'rgb(0, 166, 251)'
+            }]
+        };
+
+        const professionalData = {
+            labels: radarLabels,
+            datasets: [{
+                label: 'Professional Skill Depth',
+                data: [7, 8, 9, 8, 10, 9],
+                fill: true,
+                backgroundColor: 'rgba(242, 108, 79, 0.2)',
+                borderColor: 'rgb(242, 108, 79)',
+                pointBackgroundColor: 'rgb(242, 108, 79)',
+                pointBorderColor: '#fff',
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: 'rgb(242, 108, 79)'
+            }]
+        };
+
+        const radarOptions = {
+            maintainAspectRatio: false,
+            elements: {
+                line: {
+                    borderWidth: 3
+                }
+            },
+            scales: {
+                r: {
+                    angleLines: {
+                        display: false
+                    },
+                    suggestedMin: 0,
+                    suggestedMax: 10,
+                    ticks: {
+                        stepSize: 2
+                    }
+                }
+            },
+            ...sharedTooltipCallback
+        };
+
+        const associateCtx = document.getElementById('associateRadarChart');
+        if (associateCtx) new Chart(associateCtx, { type: 'radar', data: associateData, options: radarOptions });
+        
+        const professionalCtx = document.getElementById('professionalRadarChart');
+        if (professionalCtx) new Chart(professionalCtx, { type: 'radar', data: professionalData, options: radarOptions });
+    }
+
+    function renderExamChangesChart() {
+        const rawLabels = ['Data Governance', 'ETL/ELT Framework', 'Compute', 'Data Ingestion', 'Data Modeling'];
+        const chartLabels = rawLabels.map(label => wrapLabel(label, 16));
+
+        const data = {
+            labels: chartLabels,
+            datasets: [
+                {
+                    label: 'Old Exam Focus',
+                    data: [3, 6, 7, 5, 4],
+                    backgroundColor: '#F9A03F',
+                    borderColor: '#F9A03F',
+                    borderWidth: 1
+                },
+                {
+                    label: 'New Exam Emphasis',
+                    data: [9, 9, 7, 8, 7],
+                    backgroundColor: '#00A6FB',
+                    borderColor: '#00A6FB',
+                    borderWidth: 1
+                }
+            ]
+        };
+
+        const config = {
+            type: 'bar',
+            data: data,
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Emphasis Level (1-10)'
+                        }
+                    }
+                },
+                indexAxis: 'x',
+                ...sharedTooltipCallback
+            }
+        };
+
+        const changesCtx = document.getElementById('examChangesChart');
+        if (changesCtx) new Chart(changesCtx, config);
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        renderRadarCharts();
+        renderExamChangesChart();
+    });
+
+</script>
+</body>
+</html>
