@@ -1,0 +1,1151 @@
+{
+  "name": "Databricks Data Engineer Associate Study",
+  "lists": [
+    {
+      "name": "📚 Backlog",
+      "cards": []
+    },
+    {
+      "name": "🔄 In Progress",
+      "cards": []
+    },
+    {
+      "name": "🧪 Testing/Hands-On",
+      "cards": []
+    },
+    {
+      "name": "✅ Done",
+      "cards": []
+    },
+    {
+      "name": "Week 1: Fundamentals",
+      "cards": [
+        {
+          "name": "Create and organize workspace folders",
+          "desc": "Practice: Create nested folders in Databricks workspace. Test organizing by project/topic.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Create and run a basic notebook (Python)",
+          "desc": "Create Python notebook, write simple print statements, run cells, understand execution order.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Create and run a basic notebook (SQL)",
+          "desc": "Create SQL notebook, run basic SELECT queries, understand SQL cell behavior.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Understand notebook cell types and magic commands",
+          "desc": "Test: %python, %sql, %scala, %md, %sh, %fs. Understand when to use each.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Export and import notebooks (DBC, HTML, Python)",
+          "desc": "Export notebook in all formats. Import back. Understand format differences.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Use dbutils.fs commands to explore DBFS",
+          "desc": "Practice: dbutils.fs.ls(), .mkdirs(), .rm(), .put(). Explore /FileStore, /tmp, /mnt.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Create and attach to a cluster",
+          "desc": "Create new cluster, configure runtime version, attach notebook to cluster.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Configure cluster size and autoscaling",
+          "desc": "Test different worker counts, enable autoscaling, understand min/max workers.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Understand cluster termination policies",
+          "desc": "Configure auto-termination, test manual termination, understand when clusters stop.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Use cluster UI to monitor resource usage",
+          "desc": "View Spark UI, check executor memory/cores, understand metrics tab.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Connect Git repository to Databricks Repos",
+          "desc": "Link GitHub/GitLab/Azure DevOps repo to Databricks. Clone repository.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Commit changes from Databricks to Git",
+          "desc": "Make notebook changes, commit with message, push to remote.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Create and switch between Git branches",
+          "desc": "Create new branch, switch branches, understand branch workflow in Repos.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Pull changes from remote repository",
+          "desc": "Make changes externally, pull into Databricks, handle merge conflicts.",
+          "labels": ["Medium (30-45 min)"]
+        }
+      ]
+    },
+    {
+      "name": "Week 2: Delta Lake Basics",
+      "cards": [
+        {
+          "name": "Create Delta table using SQL DDL",
+          "desc": "CREATE TABLE table_name (col1 INT, col2 STRING) USING DELTA. Test different data types.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Create Delta table using DataFrameWriter",
+          "desc": "df.write.format('delta').save(path). Test both managed and external locations.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Create Delta table from existing Parquet files",
+          "desc": "CONVERT TO DELTA parquet.`path`. Understand conversion process and limitations.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Use CTAS (CREATE TABLE AS SELECT)",
+          "desc": "CREATE TABLE new_table AS SELECT * FROM source. Test with transformations.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Understand managed vs. external tables",
+          "desc": "Create both types. Test DROP TABLE behavior. Understand storage differences.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Create partitioned Delta table",
+          "desc": "PARTITIONED BY (col). Test query performance with/without partition pruning.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Query Delta table transaction log",
+          "desc": "SELECT * FROM table_name@v0. Explore _delta_log folder structure.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "INSERT data into Delta table",
+          "desc": "INSERT INTO table VALUES (...). Test bulk inserts and INSERT INTO SELECT.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "UPDATE rows in Delta table",
+          "desc": "UPDATE table SET col = value WHERE condition. Verify transaction log.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "DELETE rows from Delta table",
+          "desc": "DELETE FROM table WHERE condition. Test with partitioned tables.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Understand DELETE behavior with partitions",
+          "desc": "Test DELETE on partition column vs. non-partition column. Check file changes.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Use WHERE clause with UPDATE/DELETE",
+          "desc": "Test complex WHERE conditions, NULL handling, multiple conditions.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Verify changes using table history",
+          "desc": "DESCRIBE HISTORY table_name. Understand operation types, timestamps, versions.",
+          "labels": ["Easy (15-30 min)"]
+        }
+      ]
+    },
+    {
+      "name": "Week 3: Delta Advanced",
+      "cards": [
+        {
+          "name": "Perform basic MERGE (upsert) operation",
+          "desc": "MERGE INTO target USING source ON key WHEN MATCHED THEN UPDATE WHEN NOT MATCHED THEN INSERT.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Use MERGE with WHEN MATCHED clause",
+          "desc": "Test UPDATE with conditions, UPDATE *, UPDATE specific columns.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Use MERGE with WHEN NOT MATCHED clause",
+          "desc": "Test INSERT with conditions, INSERT *, INSERT specific columns.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Use MERGE with multiple WHEN conditions",
+          "desc": "Multiple WHEN MATCHED with different conditions. Understand evaluation order.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Handle duplicates in source data during MERGE",
+          "desc": "Test MERGE with duplicate keys in source. Understand error behavior.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Test MERGE with NULL values",
+          "desc": "Test NULL in join keys, NULL in update values, IS NULL conditions.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Understand MERGE atomicity guarantees",
+          "desc": "Test concurrent MERGE operations, understand transaction isolation.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Query Delta table at specific version",
+          "desc": "SELECT * FROM table@v5. Query multiple versions, compare results.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Query Delta table at specific timestamp",
+          "desc": "SELECT * FROM table TIMESTAMP AS OF '2024-01-01'. Test different timestamp formats.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Use DESCRIBE HISTORY command",
+          "desc": "Understand all columns in history. Find specific operations, track data lineage.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Restore table to previous version",
+          "desc": "RESTORE TABLE table_name TO VERSION AS OF 5. Test with TIMESTAMP AS OF.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Understand version retention limits",
+          "desc": "Test time travel after VACUUM. Understand 30-day default retention.",
+          "labels": ["Medium (30-45 min)"]
+        }
+      ]
+    },
+    {
+      "name": "Week 4: Optimization",
+      "cards": [
+        {
+          "name": "Run OPTIMIZE command on Delta table",
+          "desc": "OPTIMIZE table_name. Check file count before/after. Understand when it helps.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Understand small file problem",
+          "desc": "Create table with many small files. Measure query performance impact.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Use Z-ORDER clustering",
+          "desc": "OPTIMIZE table_name ZORDER BY (col1, col2). Test on commonly filtered columns.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Compare query performance before/after Z-ORDER",
+          "desc": "Run same query before/after. Use EXPLAIN to see data skipping stats.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Understand when to use OPTIMIZE",
+          "desc": "Test OPTIMIZE frequency, cost vs. benefit, streaming vs. batch tables.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Configure Auto Optimize on table",
+          "desc": "ALTER TABLE SET TBLPROPERTIES (delta.autoOptimize.optimizeWrite = true).",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Test Auto Compaction behavior",
+          "desc": "Write small files with Auto Compaction enabled. Verify file size optimization.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Run VACUUM command",
+          "desc": "VACUUM table_name. Understand default 7-day retention.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Understand VACUUM retention period",
+          "desc": "Test VACUUM RETAIN 0 HOURS (with proper config). Understand safety mechanisms.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Test time travel after VACUUM",
+          "desc": "VACUUM table, then try to query old version. Understand error message.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Configure retention settings",
+          "desc": "Set delta.deletedFileRetentionDuration. Test different retention periods.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Understand VACUUM dry run mode",
+          "desc": "VACUUM table_name DRY RUN. Review files that would be deleted.",
+          "labels": ["Easy (15-30 min)"]
+        }
+      ]
+    },
+    {
+      "name": "Week 5: Streaming Basics",
+      "cards": [
+        {
+          "name": "Read streaming data from files",
+          "desc": "spark.readStream.format('json').load(path). Test with arriving files.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Read streaming data from Delta table",
+          "desc": "spark.readStream.format('delta').load(path). Understand streaming from Delta.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Use readStream with schema",
+          "desc": "Provide explicit schema. Test schema enforcement on incoming data.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Understand trigger modes (once, continuous, micro-batch)",
+          "desc": "Test trigger(once=True), trigger(availableNow=True), processingTime='30 seconds'.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Configure maxFilesPerTrigger option",
+          "desc": "Test .option('maxFilesPerTrigger', 10). Understand rate limiting.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Test trigger(once=True) behavior",
+          "desc": "Run stream with once=True. Verify it processes all available data then stops.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Test trigger(availableNow=True) behavior",
+          "desc": "Compare availableNow vs. once. Understand micro-batch behavior.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Write stream to Delta table",
+          "desc": "writeStream.format('delta').outputMode('append').start(path).",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Use append mode for streaming writes",
+          "desc": "Test append mode. Understand when it's appropriate vs. complete/update.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Configure checkpoint location",
+          "desc": "Set .option('checkpointLocation', path). Understand checkpoint purpose.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Understand streaming write guarantees",
+          "desc": "Test exactly-once semantics, idempotency, failure recovery.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Test stream restart from checkpoint",
+          "desc": "Stop stream, restart with same checkpoint. Verify no duplicate processing.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Write stream with partitioning",
+          "desc": "Add .partitionBy('date'). Test partition creation with streaming data.",
+          "labels": ["Medium (30-45 min)"]
+        }
+      ]
+    },
+    {
+      "name": "Week 6: Auto Loader",
+      "cards": [
+        {
+          "name": "Set up Auto Loader for JSON files",
+          "desc": "readStream.format('cloudFiles').option('cloudFiles.format', 'json').",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Set up Auto Loader for CSV files",
+          "desc": "Configure for CSV with headers. Test delimiter, quote options.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Set up Auto Loader for Parquet files",
+          "desc": "Configure for Parquet. Understand schema evolution differences.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Configure cloudFiles.format option",
+          "desc": "Test different formats. Understand this is NOT .format('json').",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Use schema inference with Auto Loader",
+          "desc": "Enable cloudFiles.schemaLocation. Let Auto Loader infer schema.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Configure schema evolution",
+          "desc": "Set cloudFiles.schemaEvolutionMode. Test adding new columns.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Set up cloudFiles notification mode",
+          "desc": "Configure useNotifications. Understand vs. directory listing mode.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Test Auto Loader with arriving files",
+          "desc": "Drop new files into source. Verify automatic detection and processing.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Apply transformations in streaming query",
+          "desc": "Add .filter(), .select(), .withColumn() in streaming pipeline.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Use watermarking for late data",
+          "desc": "withWatermark('timestamp', '10 minutes'). Test late arriving data.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Perform streaming aggregations",
+          "desc": "groupBy() with count(), sum(), avg() in stream. Use watermark.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Join streaming with static data",
+          "desc": "Stream.join(static_df). Understand when static df is reloaded.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Join two streams together",
+          "desc": "stream1.join(stream2). Requires watermark on both sides.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Handle streaming duplicates with dropDuplicates",
+          "desc": "dropDuplicates(['id']).withWatermark(). Test duplicate handling.",
+          "labels": ["Hard (45-60 min)"]
+        }
+      ]
+    },
+    {
+      "name": "Week 7: Incremental Processing",
+      "cards": [
+        {
+          "name": "Process CDC data with MERGE",
+          "desc": "Use MERGE to apply CDC operations. Handle INSERT/UPDATE/DELETE.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Handle INSERT/UPDATE/DELETE operations",
+          "desc": "Parse CDC operation column. Route to appropriate MERGE clause.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Apply CDC from streaming source",
+          "desc": "foreachBatch with MERGE. Process CDC in micro-batches.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Test CDC with out-of-order records",
+          "desc": "Send updates before inserts. Verify MERGE handles correctly.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Understand SCD Type 1 implementation",
+          "desc": "Overwrite existing rows. No history kept. Implement with MERGE.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Understand SCD Type 2 implementation",
+          "desc": "Keep history with effective dates. Implement with MERGE and flags.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Implement append-only pattern",
+          "desc": "Load new data without updating existing. Use max(timestamp) for incremental.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Implement full table overwrite pattern",
+          "desc": "Use .mode('overwrite'). Understand atomic replacement.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Implement merge/upsert pattern",
+          "desc": "MERGE based on business key. Update if exists, insert if not.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Use COPY INTO for idempotent loads",
+          "desc": "COPY INTO table FROM location. Test re-running with same files.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Configure COPY INTO file filtering",
+          "desc": "Use FILES = (...) or PATTERN = '...'. Test selective file loading.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Test COPY INTO with duplicate files",
+          "desc": "Run COPY INTO twice. Verify no duplicates loaded.",
+          "labels": ["Medium (30-45 min)"]
+        }
+      ]
+    },
+    {
+      "name": "Week 8: Transformations",
+      "cards": [
+        {
+          "name": "Read data with spark.read",
+          "desc": "Test .format('csv', 'json', 'parquet', 'delta'). Use options.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Filter rows with .filter() and .where()",
+          "desc": "Test both syntaxes. Use SQL expressions and column objects.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Select and rename columns",
+          "desc": ".select('col1', col('col2').alias('new_name')). Test multiple approaches.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Add computed columns with .withColumn()",
+          "desc": "Add derived columns. Test with SQL functions and expressions.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Drop columns with .drop()",
+          "desc": "Drop single and multiple columns. Understand immutability.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Handle NULL values (fillna, dropna)",
+          "desc": "Test .fillna(), .dropna(). Use subset parameter.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Cast column data types",
+          "desc": "Use .cast('int'), .cast('timestamp'). Test type conversion errors.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Use SQL functions (col, lit, concat, etc.)",
+          "desc": "Import from pyspark.sql.functions. Test common functions.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Perform GROUP BY aggregations",
+          "desc": ".groupBy('col').agg(count(), sum(), avg()). Test multiple aggregations.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Use multiple aggregation functions",
+          "desc": "agg(sum('col1'), avg('col2'), max('col3')). Alias results.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Use window functions (row_number, rank, lag)",
+          "desc": "from pyspark.sql.window import Window. Test ordering and partitioning.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Partition window functions",
+          "desc": "Window.partitionBy('col').orderBy('date'). Test per-group calculations.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Order within window partitions",
+          "desc": "Test .orderBy() with asc/desc. Use with row_number(), rank().",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Perform inner join",
+          "desc": "df1.join(df2, 'key'). Test with column list and expressions.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Perform left/right outer join",
+          "desc": "df1.join(df2, 'key', 'left'). Test NULL handling on non-matched rows.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Perform full outer join",
+          "desc": "Test 'outer' join type. Understand result set with NULLs.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Handle join key mismatches",
+          "desc": "Test joins with different column names. Use df1['key'] == df2['id'].",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Union DataFrames",
+          "desc": "df1.union(df2). Test with matching schemas. Understand vs. unionByName.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Use broadcast joins for small tables",
+          "desc": "from pyspark.sql.functions import broadcast. Test performance improvement.",
+          "labels": ["Medium (30-45 min)"]
+        }
+      ]
+    },
+    {
+      "name": "Week 9: SQL & Views",
+      "cards": [
+        {
+          "name": "CREATE DATABASE/SCHEMA",
+          "desc": "CREATE DATABASE db_name. Test LOCATION clause for external DBs.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "USE database command",
+          "desc": "USE database_name. Understand current database context.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "SHOW TABLES command",
+          "desc": "SHOW TABLES IN database_name. Filter with LIKE pattern.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "DESCRIBE TABLE command",
+          "desc": "DESCRIBE table_name. View column names and data types.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "DESCRIBE EXTENDED for metadata",
+          "desc": "DESCRIBE EXTENDED table_name. View location, provider, properties.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "DROP TABLE command",
+          "desc": "DROP TABLE table_name. Test with managed vs. external tables.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "ALTER TABLE ADD COLUMN",
+          "desc": "ALTER TABLE ADD COLUMN col_name data_type. Test with Delta tables.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "ALTER TABLE RENAME",
+          "desc": "ALTER TABLE old_name RENAME TO new_name. Verify metadata update.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Create VIEW",
+          "desc": "CREATE VIEW view_name AS SELECT .... Test querying view.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Create TEMPORARY VIEW",
+          "desc": "CREATE TEMP VIEW view_name. Understand session-level scope.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Create GLOBAL TEMPORARY VIEW",
+          "desc": "CREATE GLOBAL TEMP VIEW. Access with global_temp.view_name.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Understand view lifecycle and scope",
+          "desc": "Test view persistence: permanent vs. temp vs. global temp.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Query information_schema for metadata",
+          "desc": "SELECT * FROM information_schema.tables. Explore columns, schemata.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Use CTEs (Common Table Expressions)",
+          "desc": "WITH cte AS (SELECT ...) SELECT * FROM cte. Test multiple CTEs.",
+          "labels": ["Easy (15-30 min)"]
+        }
+      ]
+    },
+    {
+      "name": "Week 10: Delta Live Tables",
+      "cards": [
+        {
+          "name": "Define DLT streaming table",
+          "desc": "@dlt.table with STREAMING keyword. Read from cloud storage or Delta.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Define DLT materialized view",
+          "desc": "@dlt.table without STREAMING. Results persisted as Delta table.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Define DLT view (non-materialized)",
+          "desc": "@dlt.view. Results not persisted, computed on-demand.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Understand table/view differences in DLT",
+          "desc": "Test storage, refresh behavior, query performance differences.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Use @dlt.table decorator",
+          "desc": "Decorate function returning DataFrame. Understand function naming.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Configure table properties in DLT",
+          "desc": "Set table_properties={'quality': 'gold'}. Add comments, partition by.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Use STREAMING keyword",
+          "desc": "Mark table as streaming. Understand incremental processing behavior.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Create DLT pipeline in UI",
+          "desc": "Use Workflows > Delta Live Tables. Configure source notebooks.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Configure pipeline mode (triggered/continuous)",
+          "desc": "Test triggered (batch) vs. continuous (always-on) mode.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Set pipeline target schema",
+          "desc": "Configure target database for pipeline output tables.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Configure pipeline storage location",
+          "desc": "Set storage location for checkpoints and table data.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Add expectations for data quality",
+          "desc": "@dlt.expect('valid_id', 'id IS NOT NULL'). Test expectation violations.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Use expect/expect or drop/expect or fail",
+          "desc": "Test all three policies: track, drop invalid, fail pipeline.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "View DLT event log",
+          "desc": "Query system.event_log. Understand data quality metrics.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Chain DLT tables (table dependencies)",
+          "desc": "Reference one DLT table from another. Understand auto-dependency detection.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Read from streaming source in DLT",
+          "desc": "Use dlt.read_stream(). Connect to cloud storage, Kafka, etc.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Apply transformations in DLT",
+          "desc": "Use standard PySpark transformations in DLT table definitions.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Test DLT pipeline execution",
+          "desc": "Run pipeline in Development mode. Check data flow graph.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Understand DLT auto-scaling",
+          "desc": "Test enhanced autoscaling. Understand cluster sizing behavior.",
+          "labels": ["Hard (45-60 min)"]
+        }
+      ]
+    },
+    {
+      "name": "Week 11: Workflows & Jobs",
+      "cards": [
+        {
+          "name": "Create single-task job",
+          "desc": "Create job with one notebook task. Configure cluster settings.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Create multi-task job",
+          "desc": "Add multiple tasks to job. Configure different notebook/script tasks.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Configure task dependencies",
+          "desc": "Set 'Depends on' relationships. Create linear and parallel flows.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Set job schedule (cron expression)",
+          "desc": "Configure schedule trigger. Test cron syntax for various schedules.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Configure job cluster vs. existing cluster",
+          "desc": "Understand new cluster per run vs. shared cluster. Test cost implications.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Set job timeout settings",
+          "desc": "Configure job-level and task-level timeouts. Test timeout behavior.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Configure retry policy",
+          "desc": "Set retry attempts and intervals. Test failure handling.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Add job parameters",
+          "desc": "Define parameters in job configuration. Pass values at runtime.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Use job parameters in notebook",
+          "desc": "dbutils.widgets.get('param_name'). Access parameters from job.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "View job run history",
+          "desc": "Navigate job runs. Filter by status, date range.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Understand job run states",
+          "desc": "Test: Pending, Running, Succeeded, Failed, Canceled, Skipped.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Monitor task-level execution",
+          "desc": "Drill into individual tasks. View task runtime, dependencies.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "View job logs",
+          "desc": "Access stdout, stderr, driver logs. Search logs for errors.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Set up job failure alerts",
+          "desc": "Configure email/webhook alerts on job failure. Test notifications.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Understand job repair runs",
+          "desc": "Repair failed jobs from specific task. Test selective re-execution.",
+          "labels": ["Medium (30-45 min)"]
+        }
+      ]
+    },
+    {
+      "name": "Week 12: Unity Catalog",
+      "cards": [
+        {
+          "name": "Understand 3-level namespace (catalog.schema.table)",
+          "desc": "Query with fully qualified names. Understand hierarchy.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Create catalog",
+          "desc": "CREATE CATALOG catalog_name. Requires appropriate privileges.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Create schema within catalog",
+          "desc": "CREATE SCHEMA catalog_name.schema_name. Test with LOCATION.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Create tables in Unity Catalog",
+          "desc": "CREATE TABLE catalog.schema.table. Understand managed table storage.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Query tables with fully qualified names",
+          "desc": "SELECT * FROM catalog.schema.table. Test cross-catalog queries.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Use USE CATALOG and USE SCHEMA",
+          "desc": "Set default catalog/schema. Query without full qualification.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Understand metastore concept",
+          "desc": "Explore workspace-metastore relationship. Understand centralized metadata.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Grant SELECT privilege on table",
+          "desc": "GRANT SELECT ON TABLE table_name TO user. Test access.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Grant MODIFY privilege on table",
+          "desc": "GRANT MODIFY ON TABLE. Test INSERT, UPDATE, DELETE permissions.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Grant CREATE privilege on schema",
+          "desc": "GRANT CREATE ON SCHEMA. Allow users to create tables.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Grant USAGE privilege on catalog",
+          "desc": "GRANT USAGE ON CATALOG. Required to access any objects in catalog.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Revoke privileges",
+          "desc": "REVOKE SELECT ON TABLE FROM user. Test access after revoke.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Understand privilege inheritance",
+          "desc": "Test how catalog > schema > table privileges cascade.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Query system tables for permissions",
+          "desc": "SELECT * FROM system.information_schema.table_privileges.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Create managed table in Unity Catalog",
+          "desc": "CREATE TABLE without LOCATION. Data stored in UC-managed location.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Create external table with location",
+          "desc": "CREATE TABLE ... LOCATION 'path'. Requires external location permission.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Understand storage credential concept",
+          "desc": "Explore how UC accesses cloud storage. Understand credential sharing.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Understand external location concept",
+          "desc": "Map cloud storage paths to UC. Test external table creation.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Query table metadata (DESCRIBE EXTENDED)",
+          "desc": "Check catalog, schema, owner, location in Unity Catalog context.",
+          "labels": ["Easy (15-30 min)"]
+        }
+      ]
+    },
+    {
+      "name": "Week 13: Performance",
+      "cards": [
+        {
+          "name": "Use EXPLAIN command to view query plan",
+          "desc": "EXPLAIN SELECT .... Understand physical and logical plans.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Identify full table scans in query plan",
+          "desc": "Look for FileScan without partition filters. Understand cost.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Use partition pruning effectively",
+          "desc": "Query partitioned table with WHERE on partition column. Check EXPLAIN.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Configure adaptive query execution",
+          "desc": "Test spark.sql.adaptive.enabled. Understand dynamic optimization.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Use caching for repeated queries",
+          "desc": "df.cache() or CACHE TABLE. Test performance improvement.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Understand broadcast vs. shuffle joins",
+          "desc": "Check query plan for BroadcastHashJoin vs. SortMergeJoin.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Choose appropriate partition columns",
+          "desc": "Test date vs. high-cardinality columns. Understand query patterns.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Avoid over-partitioning (too many small files)",
+          "desc": "Create table with 1000+ partitions. See performance degradation.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Use Z-ORDER on commonly filtered columns",
+          "desc": "Identify query patterns. Apply Z-ORDER, measure improvement.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Understand data skipping with min/max stats",
+          "desc": "Check Delta file stats. Understand how data skipping works.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Test query performance with different layouts",
+          "desc": "Compare: no partitions vs. partitioned vs. Z-ORDERed.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Avoid SELECT * in production code",
+          "desc": "Test performance impact. Always select only needed columns.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Use explicit schemas vs. inference",
+          "desc": "Compare .schema(schema) vs. inferSchema=true. Understand consistency.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Configure appropriate retention periods",
+          "desc": "Balance time travel needs vs. storage cost. Set per table.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Use table constraints when appropriate",
+          "desc": "Add NOT NULL, CHECK constraints. Understand enforcement.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Implement proper error handling",
+          "desc": "Use try/except in Python, OR REPLACE for idempotency.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Use widgets for notebook parameters",
+          "desc": "dbutils.widgets.text(). Make notebooks reusable and testable.",
+          "labels": ["Easy (15-30 min)"]
+        }
+      ]
+    },
+    {
+      "name": "Week 14: Exam Prep",
+      "cards": [
+        {
+          "name": "Complete practice exam set 1 (50 questions)",
+          "desc": "Take full 50-question practice test. Time yourself (90 minutes).",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Review incorrect answers from exam 1",
+          "desc": "Understand WHY each wrong answer is wrong. Document gotchas.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Test confusing concepts hands-on",
+          "desc": "For missed questions, build test cases in Databricks.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Complete practice exam set 2 (50 questions)",
+          "desc": "Second full practice test. Compare score to first attempt.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Review incorrect answers from exam 2",
+          "desc": "Update gotcha sheet. Identify recurring weak areas.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Create flashcards for weak areas",
+          "desc": "Focus on topics with <70% accuracy. Use spaced repetition.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Complete practice exam set 3 (50 questions)",
+          "desc": "Third practice test. Aim for 80%+ score.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Take full-length mock exam (timed)",
+          "desc": "Simulate real exam conditions. 90 minutes, no breaks.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Score 80%+ on mock exam consistently",
+          "desc": "Take multiple mock exams until consistently scoring 80%+.",
+          "labels": ["Hard (45-60 min)"]
+        },
+        {
+          "name": "Review all 'gotcha' notes",
+          "desc": "Read through accumulated trap sheet. Refresh memory on subtle differences.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Re-test top 10 confusing topics",
+          "desc": "Hands-on verification of most frequently missed concepts.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Review Delta Lake transaction log",
+          "desc": "Quick hands-on review of DESCRIBE HISTORY, time travel, VACUUM.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Review Auto Loader vs. COPY INTO",
+          "desc": "Compare both approaches. Understand when to use each.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Review streaming triggers",
+          "desc": "Test once vs. availableNow vs. processingTime. Know differences.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Review Unity Catalog privileges",
+          "desc": "Quick review of GRANT/REVOKE, privilege hierarchy.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Review DLT expectations",
+          "desc": "Remember: expect vs. expect or drop vs. expect or fail.",
+          "labels": ["Medium (30-45 min)"]
+        },
+        {
+          "name": "Schedule actual exam date",
+          "desc": "Book exam 2-3 days out. Commit to the date.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Do light review day before exam",
+          "desc": "Flashcards only. No heavy studying. Rest your brain.",
+          "labels": ["Easy (15-30 min)"]
+        },
+        {
+          "name": "Take exam!",
+          "desc": "You've got this! Trust your preparation.",
+          "labels": ["Easy (15-30 min)"]
+        }
+      ]
+    }
+  ]
+}

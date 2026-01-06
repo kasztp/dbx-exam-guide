@@ -7,9 +7,9 @@ Alright, let's get you certified. Passing these exams isn't just about memorizin
 Before you even look at a question, always think about this:
 Databricks is built on the [Lakehouse architecture](https://www.databricks.com/glossary/data-lakehouse). Every question, from data ingestion to governance, is rooted in this concept.
 
-* **Single Source of Truth:** All your data—structured and unstructured—lives together in one place.  
-* **Openness:** It's built on open standards like [Delta Lake](https://docs.databricks.com/aws/en/delta/) and Apache Spark. No vendor lock-in.  
-* **ACID Transactions on Data Lakes:** This is Delta Lake's "superpower". Understand what makes it reliable ([time travel, schema enforcement, MERGE operations](https://www.google.com/search?q=https://docs.databricks.com/delta/table-mutations.html)).  
+* **Single Source of Truth:** All your data—structured and unstructured—lives together in one place.
+* **Openness:** It's built on open standards like [Delta Lake](https://docs.databricks.com/aws/en/delta/) and Apache Spark. No vendor lock-in.
+* **ACID Transactions on Data Lakes:** This is Delta Lake's "superpower". Understand what makes it reliable ([time travel, schema enforcement, MERGE operations](https://www.google.com/search?q=https://docs.databricks.com/delta/table-mutations.html)).
 * **Governance First:** [Unity Catalog](https://docs.databricks.com/data-governance/unity-catalog/index.html) is not an afterthought; it's the foundation for modern data governance and security.
 
 Think about every problem through this lens.
@@ -23,8 +23,8 @@ While they build on each other, their focus is different.
 This exam validates your ability to perform the day-to-day tasks of a data engineer on Databricks. It's about the "how".
 
 * **ELT with Spark SQL & PySpark:** Be fluent in reading data (especially with [Auto Loader](https://docs.databricks.com/ingestion/auto-loader/index.html)), performing basic transformations (`SELECT`, `JOIN`, `FILTER`, `GROUP BY`), and writing data to Delta tables. Both using [SQL](https://docs.databricks.com/sql/language-manual/index.html) and [PySpark](https://api-docs.databricks.com/python/pyspark/latest/index.html).
-* **Delta Lake Essentials:** You **must** know how to [create tables](https://learn.microsoft.com/en-us/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-create-table), [INSERT, UPDATE, DELETE, and MERGE](https://delta-docs-incubator.netlify.app/delta-update/). Understand what partitioning does and when to use it simply.  
-* **Basic Orchestration:** Know how to create a multi-task job in [Databricks Workflows](https://docs.databricks.com/aws/en/jobs/) *(rebranded to Lakeflow Jobs)* to run notebooks in a sequence.  
+* **Delta Lake Essentials:** You **must** know how to [create tables](https://learn.microsoft.com/en-us/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-create-table), [INSERT, UPDATE, DELETE, and MERGE](https://delta-docs-incubator.netlify.app/delta-update/). Understand what partitioning does and when to use it simply.
+* **Basic Orchestration:** Know how to create a multi-task job in [Databricks Workflows](https://docs.databricks.com/aws/en/jobs/) *(rebranded to Lakeflow Jobs)* to run notebooks in a sequence.
 * **The Medallion Architecture:** Understand the concept of [Bronze (raw), Silver (cleaned), and Gold (aggregated) tables](https://www.databricks.com/glossary/medallion-architecture). You'll be asked to implement of explain simple versions of this flow.
 
 **Bottom line:** Can you reliably get data from a source, clean it up, and load it into a queryable table?
@@ -38,10 +38,10 @@ This is [Delta Live Tables (DLT)](https://docs.databricks.com/delta-live-tables/
 Master declarative pipeline creation, data quality expectations (CONSTRAINT), and Auto Loader for streaming ingestion.
 * **Advanced Delta Lake:**
 Go deeper. Know how and when to use [OPTIMIZE, ZORDER](https://docs.databricks.com/delta/optimize.html), and [Liquid Clustering](https://delta.io/blog/liquid-clustering/).
-Understand the [transaction log](https://www.databricks.com/blog/2019/08/21/diving-into-delta-lake-unpacking-the-transaction-log.html) (`_delta_log/`) conceptually.  
+Understand the [transaction log](https://www.databricks.com/blog/2019/08/21/diving-into-delta-lake-unpacking-the-transaction-log.html) (`_delta_log/`) conceptually.
 * **Streaming & Incremental Processing:**
 You must have a solid grasp of [Structured Streaming](https://docs.databricks.com/structured-streaming/index.html).
-Understand triggers, watermarking for late data, and stateful operations.  
+Understand triggers, watermarking for late data, and stateful operations.
 * **Governance & Security with Unity Catalog:**
 This is one of the focus topics. You need to know the three-level namespace (`catalog.schema.table`), how to [manage permissions](https://docs.databricks.com/data-governance/unity-catalog/manage-privileges/index.html) (`GRANT`/`REVOKE`).
 The purpose of [external tables vs. managed tables](https://www.unitycatalog.io/blogs/unity-catalog-managed-vs-external-tables). Note: [Managed table benefits](https://learn.microsoft.com/en-us/azure/databricks/tables/managed).
@@ -69,21 +69,27 @@ In practice: allocate more study time to Unity Catalog + declarative pipelines a
 
 **In short:** The new exam assumes you operate within the modern, managed Databricks ecosystem defined by **Unity Catalog and Lakeflow Declarative Pipelines.**
 
+### Ways to Study
+
+There are multiple ways to approach the subject matter. Ultimately, the choice boils down to your personal preferred method of studying. You can see some recommended ways to start out in the [dedicated document](Ways_to_study.md).
+
 ### Final Pro-Tips 💡
 
-1. **Hands-On is Non-Negotiable:** Don't just read. Use the [Databricks Community Edition](https://www.databricks.com/learn/free-edition) or a free trial and build things. Create a DLT pipeline. Set up a UC catalog. Break it, fix it, and understand it.  
-2. **Read the Official Docs:** The [Databricks documentation](https://docs.databricks.com/) is the source of truth and is more up-to-date than any third-party course. The exam questions are derived from it.  
+1. **Hands-On is Non-Negotiable:** Don't just read. Use the [Databricks Community Edition](https://www.databricks.com/learn/free-edition) or a free trial and build things. Create a DLT pipeline. Set up a UC catalog. Break it, fix it, and understand it.
+2. **Read the Official Docs:** The [Databricks documentation](https://docs.databricks.com/) is the source of truth and is more up-to-date than any third-party course. The exam questions are derived from it.
 3. **Think in Trade-offs:** For the Professional exam, always ask *why*. Why choose ZORDER over partitioning? When is a streaming job better than a batch job? Understand the costs and benefits of each decision. Hint: The official [Optimization Guide](https://www.databricks.com/discover/pages/optimize-data-workloads-guide) might be handy.
 
 You've got this. The goal of these certifications is to prove you can build real-world solutions on the platform. Study the concepts, practice them, and you'll do great. Good luck.
 
 ### Official Exam Resources
 
-* [Databricks Certified Data Engineer Associate Exam](https://www.databricks.com/learn/certification/data-engineer-associate): Official exam page with syllabus, prep materials, and registration links.  
-* [Databricks Certified Data Engineer Professional Exam](https://www.databricks.com/learn/certification/data-engineer-professional): Official exam page for the professional level certification.  
+* [Databricks Certified Data Engineer Associate Exam](https://www.databricks.com/learn/certification/data-engineer-associate): Official exam page with syllabus, prep materials, and registration links.
+* [Databricks Certified Data Engineer Professional Exam](https://www.databricks.com/learn/certification/data-engineer-professional): Official exam page for the professional level certification.
 * [Databricks Academy](https://www.google.com/search?q=https://www.databricks.com/learn/academy): Find official courses, learning paths, and practice exams to help you prepare.
 Note: Each of the certifications' pages have their recommended coureses and learning paths listed in their relevant documentation above.
 
 ### Unofficial Practice Tests
 
 A couple of years ago Databricks provided some official practice tests for some of their exams in pdf. Now I wasn't able to find any of those for the new exams, but there are some usable Practice test on Udemy. They can help you to get the hang of the sytle and topics of the questions during the exam.
+
+Additionally, you can use generative AI services to generate a mock-up test. Take a look at [Using Generative AI page](Using_Generative_AI.md) for examples.
