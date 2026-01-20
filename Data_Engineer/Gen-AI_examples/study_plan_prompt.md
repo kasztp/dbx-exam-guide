@@ -1,0 +1,1 @@
+Create a study plan for Databricks Data Engineer Associate certification exam. Divide the plan into smaller, manageable units that can be loaded as tasks onto a kanban board, so as to enable "small wins".
